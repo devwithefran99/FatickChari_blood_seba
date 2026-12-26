@@ -19,7 +19,10 @@ export default function RequestActions({ donation, canManage }: Props) {
 
   const close = useMutation({
     mutationFn: (status: "done" | "canceled") =>
-      api(`/donations/${donation.id}/status`, { method: "PATCH", body: { status } }),
+      api(`/donations/${donation.id}/status`, {
+        method: "PATCH",
+        body: { status },
+      }),
     onSuccess: (_, status) => toast.success(`Request marked as ${status}`),
     onError,
     onSettled: refresh,
@@ -36,9 +39,9 @@ export default function RequestActions({ donation, canManage }: Props) {
 
   const name = donation.recipientName;
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex flex-col items-start gap-1">
       {donation.status === "inprogress" && (
-        <>
+        <div className="flex gap-1">
           <button
             className="btn btn-sm btn-success"
             disabled={close.isPending}
@@ -53,36 +56,38 @@ export default function RequestActions({ donation, canManage }: Props) {
           >
             <X size={16} /> Cancel
           </button>
-        </>
+        </div>
       )}
-      <Link
-        href={`/donation-requests/${donation.id}`}
-        className="btn btn-ghost btn-sm btn-square"
-        aria-label={`View request for ${name}`}
-        title="View"
-      >
-        <Eye size={18} />
-      </Link>
-      {canManage && (
-        <>
-          <Link
-            href={`/dashboard/edit-donation-request/${donation.id}`}
-            className="btn btn-ghost btn-sm btn-square"
-            aria-label={`Edit request for ${name}`}
-            title="Edit"
-          >
-            <Pencil size={18} />
-          </Link>
-          <button
-            className="btn btn-ghost btn-sm btn-square text-error"
-            aria-label={`Delete request for ${name}`}
-            title="Delete"
-            onClick={() => setDeleting(true)}
-          >
-            <Trash2 size={18} />
-          </button>
-        </>
-      )}
+      <div className="flex gap-1">
+        <Link
+          href={`/donation-requests/${donation.id}`}
+          className="btn btn-ghost btn-sm btn-square"
+          aria-label={`View request for ${name}`}
+          title="View"
+        >
+          <Eye size={18} />
+        </Link>
+        {canManage && (
+          <>
+            <Link
+              href={`/dashboard/edit-donation-request/${donation.id}`}
+              className="btn btn-ghost btn-sm btn-square"
+              aria-label={`Edit request for ${name}`}
+              title="Edit"
+            >
+              <Pencil size={18} />
+            </Link>
+            <button
+              className="btn btn-ghost btn-sm btn-square text-error"
+              aria-label={`Delete request for ${name}`}
+              title="Delete"
+              onClick={() => setDeleting(true)}
+            >
+              <Trash2 size={18} />
+            </button>
+          </>
+        )}
+      </div>
       {deleting && (
         <Modal title="Delete this request?" onClose={() => setDeleting(false)}>
           <p>The request for {name} will be removed permanently.</p>

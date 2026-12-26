@@ -17,7 +17,7 @@ export default function RequestTable({ donations, canManage = true }: Props) {
             <th>Blood group</th>
             <th>Status</th>
             <th>Donor</th>
-            <th>Actions</th>
+            <th className="bg-base-200 right-0 md:sticky">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -47,7 +47,7 @@ export default function RequestTable({ donations, canManage = true }: Props) {
                   <span aria-label="No donor">-</span>
                 )}
               </td>
-              <td>
+              <td className="bg-base-100 right-0 md:sticky">
                 <RequestActions donation={donation} canManage={canManage} />
               </td>
             </tr>
