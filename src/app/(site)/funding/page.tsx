@@ -8,7 +8,7 @@ export default async function FundingPage({ searchParams }: PageProps<"/funding"
   await requireUser();
   const { session_id: sessionId } = await searchParams;
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="wrap py-14 lg:py-20">
       <Funding sessionId={typeof sessionId === "string" ? sessionId : undefined} />
     </div>
   );

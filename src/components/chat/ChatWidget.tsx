@@ -7,7 +7,6 @@ import ChatPanel from "./ChatPanel";
 
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
-  // Kept here so closing the panel does not lose the conversation.
   const [messages, setMessages] = useState<ComponentProps<typeof ChatPanel>["messages"]>([]);
 
   return (

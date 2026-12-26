@@ -1,18 +1,17 @@
 "use client";
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { HandCoins } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import Notice from "@/components/ui/Notice";
+import PageHeader from "@/components/ui/PageHeader";
 import Pagination from "@/components/ui/Pagination";
 import { api } from "@/lib/api";
 import { formatTaka, formatTimestamp } from "@/lib/format";
 import type { Fund, Page } from "@/lib/types";
 import GiveFundModal from "./GiveFundModal";
 
-/** `sessionId` is set when Stripe sends the visitor back after a payment. */
 export default function Funding({ sessionId }: { sessionId?: string }) {
   const [page, setPage] = useState(1);
   const [giving, setGiving] = useState(false);
@@ -48,15 +47,11 @@ export default function Funding({ sessionId }: { sessionId?: string }) {
 
   return (
     <>
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-4xl font-bold">Funding</h1>
-          <p className="mt-2 text-lg">People who help keep this service running.</p>
-        </div>
+      <PageHeader title="Funding" description="People who help keep this service running.">
         <button className="btn btn-primary btn-lg" onClick={() => setGiving(true)}>
-          <HandCoins size={20} /> Give fund
+          Give fund
         </button>
-      </div>
+      </PageHeader>
 
       {isPending ? (
         <div className="skeleton h-72" aria-label="Loading funds" />
@@ -69,8 +64,8 @@ export default function Funding({ sessionId }: { sessionId?: string }) {
       ) : data.items.length ? (
         <>
           <div className="border-base-300 bg-base-100 rounded-box overflow-x-auto border">
-            <table className="table">
-              <thead className="text-base-content text-sm">
+            <table className="table text-base">
+              <thead className="bg-base-200 text-base-content text-sm">
                 <tr>
                   <th>Name</th>
                   <th>Amount</th>
@@ -81,7 +76,7 @@ export default function Funding({ sessionId }: { sessionId?: string }) {
                 {data.items.map((fund) => (
                   <tr key={fund.id}>
                     <td className="font-semibold">{fund.name}</td>
-                    <td className="tabular-nums">{formatTaka(fund.amount)}</td>
+                    <td className="font-display text-xl font-bold tabular-nums">{formatTaka(fund.amount)}</td>
                     <td>{formatTimestamp(fund.createdAt)}</td>
                   </tr>
                 ))}
