@@ -2,6 +2,7 @@
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import FilterBar from "@/components/ui/FilterBar";
 import Notice from "@/components/ui/Notice";
 import Pagination from "@/components/ui/Pagination";
 import { api } from "@/lib/api";
@@ -34,20 +35,16 @@ export default function RequestList({ scope, canManage }: Props) {
 
   return (
     <>
-      <div className="mb-5 flex flex-wrap gap-2" role="group" aria-label="Filter by status">
-        {filters.map(({ value, label }) => (
-          <button
-            key={label}
-            aria-pressed={status === value}
-            className={`btn btn-sm ${status === value ? "btn-primary" : ""}`}
-            onClick={() => {
-              setStatus(value);
-              setPage(1);
-            }}
-          >
-            {label}
-          </button>
-        ))}
+      <div className="mb-5">
+        <FilterBar
+          label="Filter by status"
+          options={filters}
+          value={status}
+          onChange={(value) => {
+            setStatus(value);
+            setPage(1);
+          }}
+        />
       </div>
       {isPending ? (
         <div className="skeleton h-72" aria-label="Loading requests" />

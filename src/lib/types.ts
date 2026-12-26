@@ -1,4 +1,4 @@
-import type { BloodGroup } from "./constants";
+import type { BloodGroup, Role, UserStatus } from "./constants";
 
 export type DonationStatus = "pending" | "inprogress" | "done" | "canceled";
 
@@ -39,3 +39,11 @@ export type Donor = {
 };
 
 export type Page<T> = { items: T[]; total: number; page: number; pages: number };
+
+export type User = Donor & { email: string; role: Role; status: UserStatus };
+
+export type Totals = { donors: number; requests: number; funding: number };
+
+export type TrendRange = "daily" | "weekly" | "monthly";
+
+export type TrendPoint = { start: string; count: number };
