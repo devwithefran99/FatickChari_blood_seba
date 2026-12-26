@@ -31,7 +31,7 @@ export default function Navbar() {
 
   return (
     <header className="border-base-300 bg-base-100 sticky top-0 z-30 border-b">
-      <nav className="mx-auto flex h-18 max-w-6xl items-center gap-4 px-4 sm:px-6">
+      <nav className="wrap flex h-18 items-center gap-4">
         <Logo />
         <ul className="ml-auto hidden gap-1 md:flex">{items}</ul>
 

@@ -10,9 +10,9 @@
   color-scheme: light;
 
   --color-base-100: #ffffff;
-  --color-base-200: #eef5f3;
-  --color-base-300: #d5e4e0;
-  --color-base-content: #12302d;
+  --color-base-200: #f3f6f5;
+  --color-base-300: #dde5e3;
+  --color-base-content: #0f2523;
 
   --color-primary: #0f5650;
   --color-primary-content: #ffffff;
@@ -21,8 +21,8 @@
   /* Red is kept for blood groups and urgent or destructive actions. */
   --color-accent: #c4122f;
   --color-accent-content: #ffffff;
-  --color-neutral: #0b3532;
-  --color-neutral-content: #dcebe7;
+  --color-neutral: #082826;
+  --color-neutral-content: #b9cfca;
 
   --color-info: #1f6f9c;
   --color-info-content: #ffffff;
@@ -33,12 +33,12 @@
   --color-error: #c4122f;
   --color-error-content: #ffffff;
 
-  --radius-selector: 0.5rem;
-  --radius-field: 0.5rem;
-  --radius-box: 0.75rem;
+  --radius-selector: 0.375rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
   --border: 1px;
   --size-selector: 0.25rem;
-  --size-field: 0.25rem;
+  --size-field: 0.275rem;
   --depth: 0;
   --noise: 0;
 }
@@ -48,15 +48,22 @@
   --font-display: "Anek Bangla Variable", "Hind Siliguri", system-ui, sans-serif;
 }
 
+/* Shared page width and side padding. */
+@utility wrap {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
 @layer base {
   body {
-    @apply bg-base-200 text-base-content;
+    @apply bg-base-100 text-base-content;
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    word-spacing: 0.06em;
     text-wrap: balance;
   }
 }

@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 
 type Props = { title: string; onClose: () => void; children: React.ReactNode };
 
-/** Render it only while it should be open. The dialog element traps focus and handles Escape. */
 export default function Modal({ title, onClose, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
 

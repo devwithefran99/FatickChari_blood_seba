@@ -15,7 +15,6 @@ export async function requireUser() {
   return session.user;
 }
 
-/** For pages that only some roles may open. The API checks the role again. */
 export async function requireRole(...roles: Role[]) {
   const user = await requireUser();
   if (!roles.includes(user.role as Role)) redirect("/dashboard");

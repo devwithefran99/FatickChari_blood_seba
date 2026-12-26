@@ -16,7 +16,6 @@ async function getToken() {
   return data.token;
 }
 
-/** Call on login and logout so one account never reuses another's token. */
 export function clearToken() {
   cached = null;
 }

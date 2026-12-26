@@ -70,7 +70,6 @@ export const auth = betterAuth({
         definePayload: ({ user }) => ({ email: user.email, role: user.role }),
       },
     }),
-    // Must stay last so it can set cookies from the other plugins.
     nextCookies(),
   ],
 });
