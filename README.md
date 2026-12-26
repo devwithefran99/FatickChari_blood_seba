@@ -1,6 +1,46 @@
-# FatickChari Blood-Seba: client
+# FatickChari Blood-Seba
 
-A blood donation platform that connects people who need blood with donors in the same upazila.
+A blood donation platform that connects people who need blood with registered donors in the same upazila, across Bangladesh.
+
+- **Live site:** https://fatickchari-blood-seba.vercel.app
+- **Server code:** https://github.com/devwithefran99/Blood_Seba_Server
+
+## Purpose
+
+When someone needs blood, their family usually has to call around and post on social media. This site keeps donors, their blood group and their area in one place, so a request reaches people who live nearby.
+
+## Key features
+
+- **Register and log in** with email, blood group, district and upazila. A reload keeps the user logged in on every private page.
+- **Search donors** by blood group and area, and check which groups a patient can receive.
+- **Donation requests:** post, edit, cancel, and follow each one from pending to done. Donors confirm with one click.
+- **Three dashboards:**
+  - Donors manage their own requests.
+  - Volunteers see all requests and update their status.
+  - Admins manage users, roles and every request.
+- **Request chart** on the admin dashboard with daily, weekly and monthly views.
+- **Funding** with Stripe, and a list of everyone who gave.
+- **AI assistant** for questions about eligibility, preparation, the donation itself and aftercare. It sends people to a doctor for anything about their own health.
+- Works on phones, tablets and desktops.
+
+## Built with
+
+Next.js (App Router), TypeScript, Tailwind CSS, daisyUI, Better Auth, MongoDB and an Express API.
+
+## npm packages
+
+| Package | Used for |
+| --- | --- |
+| `better-auth`, `@better-auth/mongo-adapter` | Accounts, sessions and JWT |
+| `mongodb` | Database for accounts |
+| `@tanstack/react-query` | Loading and refreshing data |
+| `react-hook-form` | Forms |
+| `zod` | Checking input |
+| `framer-motion` | Assistant panel animation |
+| `sonner` | Notifications |
+| `lucide-react` | Icons |
+| `daisyui`, `tailwindcss` | Styling |
+| `@fontsource-variable/anek-bangla`, `@fontsource/hind-siliguri` | Fonts |
 
 ## Run it locally
 
@@ -12,9 +52,10 @@ A blood donation platform that connects people who need blood with donors in the
 
 ```
 src/
-  app/          routes: (site) public pages, (auth) login and register, dashboard
-  components/   auth, dashboard, home, layout and shared ui
+  app/          routes: (site) public pages and funding, (auth) login and register, dashboard
+  components/   one folder per feature, and shared parts in ui
   data/         districts and upazilas of Bangladesh
+  hooks/        shared React hooks
   lib/          auth, database, API client and helpers
   proxy.ts      sends guests on private pages to login
 ```
