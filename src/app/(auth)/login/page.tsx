@@ -12,7 +12,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const { next } = await searchParams;
   return (
     <>
-      <h1 className="mb-8 text-4xl font-bold">Log in</h1>
+      <h1 className="mb-10 text-5xl font-extrabold">Log in</h1>
       <LoginForm next={safePath(next)} />
     </>
   );

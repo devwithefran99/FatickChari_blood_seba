@@ -165,7 +165,7 @@ export default function RegisterForm() {
           })}
         />
       </Field>
-      <button className="btn btn-primary sm:col-span-2" disabled={isSubmitting}>
+      <button className="btn btn-primary btn-lg sm:col-span-2" disabled={isSubmitting}>
         {isSubmitting ? "Creating account..." : "Create account"}
       </button>
       <p className="sm:col-span-2">

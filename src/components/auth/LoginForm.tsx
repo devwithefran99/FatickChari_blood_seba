@@ -49,7 +49,7 @@ export default function LoginForm({ next }: { next: string }) {
           {...register("password", { required: "Enter your password" })}
         />
       </Field>
-      <button className="btn btn-primary" disabled={isSubmitting}>
+      <button className="btn btn-primary btn-lg" disabled={isSubmitting}>
         {isSubmitting ? "Logging in..." : "Log in"}
       </button>
       <p>
