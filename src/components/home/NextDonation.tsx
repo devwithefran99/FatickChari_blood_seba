@@ -4,7 +4,7 @@ import { useState } from "react";
 import Field from "@/components/ui/Field";
 import { formatDate, todayInDhaka } from "@/lib/format";
 
-// WHO guidance for whole blood: at least 12 weeks for men and 16 for women.
+// UK NHS rule for whole blood: at least 12 weeks for men and 16 for women.
 const WAIT_WEEKS = { male: 12, female: 16 };
 
 const addWeeks = (date: string, weeks: number) => {
@@ -65,7 +65,7 @@ export default function NextDonation() {
             )}
           </p>
           <p className="mt-3 text-sm opacity-75">
-            Based on WHO guidance for whole blood. The blood bank makes the final decision.
+            Based on the UK NHS waiting time for whole blood. The blood bank makes the final decision.
           </p>
         </div>
       </div>
