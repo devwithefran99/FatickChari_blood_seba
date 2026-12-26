@@ -12,7 +12,8 @@ When someone needs blood, their family usually has to call around and post on so
 ## Key features
 
 - **Register and log in** with email, blood group, district and upazila. A reload keeps the user logged in on every private page.
-- **Search donors** by blood group and area, and check which groups a patient can receive.
+- **Search donors** by blood group and area. On the home page a map of all 64 districts picks the district. Results have their own link, so they can be shared.
+- **Compatibility and waiting time:** check which groups a patient can receive, and when a donor can give again.
 - **Donation requests:** post, edit, cancel, and follow each one from pending to done. Donors confirm with one click.
 - **Three dashboards:**
   - Donors manage their own requests.
@@ -54,10 +55,13 @@ Next.js (App Router), TypeScript, Tailwind CSS, daisyUI, Better Auth, MongoDB an
 src/
   app/          routes: (site) public pages and funding, (auth) login and register, dashboard
   components/   one folder per feature, and shared parts in ui
-  data/         districts and upazilas of Bangladesh
+  data/         districts, upazilas and map shapes of Bangladesh
   hooks/        shared React hooks
   lib/          auth, database, API client and helpers
   proxy.ts      sends guests on private pages to login
 ```
 
-District and upazila data comes from [bangladesh-geocode](https://github.com/nuhil/bangladesh-geocode).
+## Data
+
+- District and upazila names: [bangladesh-geocode](https://github.com/nuhil/bangladesh-geocode)
+- Map shapes: [geoBoundaries](https://www.geoboundaries.org), CC BY 4.0, from the Bangladesh Bureau of Statistics. The upazila shapes were merged into districts and simplified.
