@@ -23,14 +23,15 @@ export default function StatCards() {
   ];
 
   return (
-    <ul className="grid gap-5 sm:grid-cols-3">
+    <ul className="border-base-300 bg-base-100 rounded-box divide-base-300 grid divide-y border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
       {cards.map(({ label, icon: Icon, value }) => (
-        <li key={label} className="border-base-300 bg-base-100 rounded-box border p-6">
-          <Icon size={28} className="text-primary" />
-          <p className="font-display mt-4 text-4xl font-bold">
-            {value ?? <span className="skeleton inline-block h-9 w-24" />}
+        <li key={label} className="p-7">
+          <p className="flex items-center gap-2 font-medium">
+            <Icon size={20} className="text-primary" /> {label}
           </p>
-          <p className="mt-1">{label}</p>
+          <p className="font-display mt-4 text-5xl leading-none font-extrabold tabular-nums">
+            {value ?? <span className="skeleton inline-block h-11 w-24" />}
+          </p>
         </li>
       ))}
     </ul>

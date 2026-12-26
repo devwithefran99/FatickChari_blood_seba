@@ -25,7 +25,6 @@ const formats: Record<TrendRange, Intl.DateTimeFormatOptions> = {
   monthly: { month: "short", year: "numeric" },
 };
 
-/** Rounds up to a value that splits into four whole-number steps. */
 const axisMax = (highest: number) => {
   const step = Math.max(1, highest / 4);
   const magnitude = 10 ** Math.floor(Math.log10(step));

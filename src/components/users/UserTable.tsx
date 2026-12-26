@@ -54,7 +54,7 @@ export default function UserTable({ currentUserId }: { currentUserId: string }) 
         <>
           <div className="border-base-300 bg-base-100 rounded-box overflow-x-auto border">
             <table className="table">
-              <thead className="text-base-content text-sm">
+              <thead className="bg-base-200 text-base-content text-sm">
                 <tr>
                   <th>Name</th>
                   <th>Email</th>

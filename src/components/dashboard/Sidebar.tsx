@@ -11,8 +11,10 @@ export default function Sidebar({ role, onNavigate }: { role: Role; onNavigate: 
   const pathname = usePathname();
 
   return (
-    <aside className="bg-base-100 border-base-300 flex min-h-full w-68 flex-col gap-6 border-r p-4">
-      <Logo />
+    <aside className="bg-neutral text-neutral-content flex min-h-full w-72 flex-col gap-10 p-5">
+      <span className="px-2 pt-2 text-white">
+        <Logo />
+      </span>
       <nav aria-label="Dashboard" className="flex-1">
         <ul className="grid gap-1">
           {dashboardLinks
@@ -23,7 +25,7 @@ export default function Sidebar({ role, onNavigate }: { role: Role; onNavigate: 
                   href={href}
                   onClick={onNavigate}
                   aria-current={pathname === href ? "page" : undefined}
-                  className="hover:bg-base-200 aria-[current=page]:bg-primary flex items-center gap-3 rounded-lg px-3 py-2.5 aria-[current=page]:text-white"
+                  className="flex items-center gap-3 rounded-lg px-3 py-3 transition-colors hover:bg-white/5 hover:text-white aria-[current=page]:bg-white/10 aria-[current=page]:font-semibold aria-[current=page]:text-white"
                 >
                   <Icon size={20} /> {label}
                 </Link>
@@ -31,7 +33,7 @@ export default function Sidebar({ role, onNavigate }: { role: Role; onNavigate: 
             ))}
         </ul>
       </nav>
-      <Link href="/" className="btn btn-ghost justify-start">
+      <Link href="/" className="flex items-center gap-3 px-3 py-3 hover:text-white">
         <ArrowLeft size={18} /> Back to site
       </Link>
     </aside>

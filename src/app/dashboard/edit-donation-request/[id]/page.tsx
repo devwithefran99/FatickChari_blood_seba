@@ -8,7 +8,7 @@ export default async function EditDonationRequestPage({
   const user = await requireUser();
   return (
     <>
-      <h1 className="mb-6 text-3xl font-bold">Edit donation request</h1>
+      <h1 className="mb-6 text-4xl font-bold">Edit donation request</h1>
       <EditRequest id={id} user={{ id: user.id, role: user.role ?? "donor" }} />
     </>
   );

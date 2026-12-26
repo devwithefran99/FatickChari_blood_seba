@@ -1,22 +1,24 @@
 import RecentRequests from "@/components/donations/RecentRequests";
 import RequestTrend from "@/components/stats/RequestTrend";
 import StatCards from "@/components/stats/StatCards";
-import BloodBadge from "@/components/ui/BloodBadge";
+import BloodGroupMark from "@/components/ui/BloodGroupMark";
 import { requireUser } from "@/lib/session";
 
 export default async function DashboardHome() {
   const user = await requireUser();
   return (
     <div className="grid gap-6">
-      <section className="bg-base-100 rounded-box border-base-300 flex items-center justify-between gap-6 border p-6 sm:p-8">
+      <header className="mb-4 flex items-end justify-between gap-6">
         <div className="min-w-0">
-          <h1 className="text-3xl font-bold break-words">Welcome, {user.name}</h1>
+          <h1 className="text-4xl leading-tight font-extrabold break-words sm:text-5xl">
+            Welcome, {user.name}
+          </h1>
           <p className="mt-2 text-lg">
             {user.upazila}, {user.district}
           </p>
         </div>
-        <BloodBadge group={user.bloodGroup} />
-      </section>
+        <BloodGroupMark group={user.bloodGroup} className="text-6xl sm:text-7xl" />
+      </header>
       {user.role === "donor" ? (
         <RecentRequests />
       ) : (
