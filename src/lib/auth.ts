@@ -1,13 +1,13 @@
 import "server-only";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
-import { betterAuth } from "better-auth";
+import { APIError, betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
 import { jwt } from "better-auth/plugins";
 import { z } from "zod";
 import { BLOOD_GROUPS } from "./constants";
 import { db, mongoClient } from "./db";
 import { env } from "./env";
-import { districts } from "./locations";
+import { districts, upazilasOf } from "./locations";
 
 export const auth = betterAuth({
   appName: "FatickChari Blood-Seba",
@@ -34,6 +34,20 @@ export const auth = betterAuth({
         type: "string",
         required: true,
         validator: { input: z.string().min(1).max(60) },
+      },
+    },
+  },
+  databaseHooks: {
+    user: {
+      create: {
+        before: async (user) => {
+          const { district, upazila } = user as unknown as Record<string, string>;
+          if (!upazilasOf(district).includes(upazila)) {
+            throw new APIError("BAD_REQUEST", {
+              message: "Choose an upazila from the selected district",
+            });
+          }
+        },
       },
     },
   },
