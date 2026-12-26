@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PendingRequests from "@/components/donations/PendingRequests";
 import PageHeader from "@/components/ui/PageHeader";
 
@@ -10,7 +11,11 @@ export default function DonationRequestsPage() {
       <PageHeader
         title="Donation requests"
         description="These patients are still waiting for a donor."
-      />
+      >
+        <Link href="/dashboard/create-donation-request" className="btn btn-primary btn-lg">
+          Request blood
+        </Link>
+      </PageHeader>
       <PendingRequests limit={9} paginated />
     </div>
   );
