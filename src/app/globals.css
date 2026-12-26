@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "seba";
+  default: true;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #eef5f3;
+  --color-base-300: #d5e4e0;
+  --color-base-content: #12302d;
+
+  --color-primary: #0f5650;
+  --color-primary-content: #ffffff;
+  --color-secondary: #c9e4dc;
+  --color-secondary-content: #0b3f3a;
+  /* Red is kept for blood groups and urgent or destructive actions. */
+  --color-accent: #c4122f;
+  --color-accent-content: #ffffff;
+  --color-neutral: #0b3532;
+  --color-neutral-content: #dcebe7;
+
+  --color-info: #1f6f9c;
+  --color-info-content: #ffffff;
+  --color-success: #1d7a4c;
+  --color-success-content: #ffffff;
+  --color-warning: #e0a526;
+  --color-warning-content: #332302;
+  --color-error: #c4122f;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --border: 1px;
+}
+
+@theme {
+  --font-sans: "Hind Siliguri", system-ui, sans-serif;
+  --font-display: "Anek Bangla Variable", "Hind Siliguri", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-base-200 text-base-content;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
