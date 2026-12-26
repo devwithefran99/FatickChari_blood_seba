@@ -1,0 +1,20 @@
+// Donation dates are plain calendar days, so they are read and shown as UTC
+// to stop them shifting by a day in other time zones.
+export const formatDate = (date: string) =>
+  new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`));
+
+export const formatTime = (time: string) =>
+  new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "UTC",
+  }).format(new Date(`1970-01-01T${time}:00Z`));
+
+/** Today in Bangladesh as YYYY-MM-DD, the format date inputs use. */
+export const todayInDhaka = () =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format(new Date());

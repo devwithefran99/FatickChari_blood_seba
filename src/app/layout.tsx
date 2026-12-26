@@ -4,6 +4,7 @@ import "@fontsource/hind-siliguri/400.css";
 import "@fontsource/hind-siliguri/500.css";
 import "@fontsource/hind-siliguri/600.css";
 import { Toaster } from "sonner";
+import QueryProvider from "@/components/providers/QueryProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-theme="seba">
       <body className="min-h-dvh antialiased">
-        {children}
+        <QueryProvider>{children}</QueryProvider>
         <Toaster position="top-center" richColors />
       </body>
     </html>

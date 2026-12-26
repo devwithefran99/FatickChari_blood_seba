@@ -1,5 +1,6 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { LayoutDashboard, LogOut } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -12,11 +13,13 @@ type Props = { user: { name: string; email: string; image?: string | null } };
 
 export default function UserMenu({ user }: Props) {
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   const logout = async () => {
     const { error } = await authClient.signOut();
     if (error) return toast.error("Could not log out. Please try again.");
     clearToken();
+    queryClient.clear();
     router.push("/");
     router.refresh();
   };
