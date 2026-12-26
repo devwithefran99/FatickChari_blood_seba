@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Avatar from "@/components/ui/Avatar";
-import BloodGroupMark from "@/components/ui/BloodGroupMark";
+import BloodDrop from "@/components/ui/BloodDrop";
 import Notice from "@/components/ui/Notice";
 import { api } from "@/lib/api";
 import type { Donor, DonorQuery } from "@/lib/types";
@@ -58,14 +58,16 @@ export default function DonorSearch({ query }: { query: DonorQuery }) {
                   {data.map((donor) => (
                     <li
                       key={donor.id}
-                      className="border-base-300 rounded-box flex items-center gap-4 border p-5"
+                      className="border-base-300 rounded-box bg-base-100 flex items-center gap-4 border p-6 transition duration-200 hover:-translate-y-1 hover:shadow-xl motion-reduce:hover:translate-y-0"
                     >
-                      <Avatar name={donor.name} src={donor.image} size={56} />
+                      <Avatar name={donor.name} src={donor.image} size={64} />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-lg font-semibold">{donor.name}</p>
-                        <p>{donor.upazila}</p>
+                        <p>
+                          {donor.upazila}, {donor.district}
+                        </p>
                       </div>
-                      <BloodGroupMark group={donor.bloodGroup} className="text-3xl" />
+                      <BloodDrop group={donor.bloodGroup} className="h-14" />
                     </li>
                   ))}
                 </ul>
