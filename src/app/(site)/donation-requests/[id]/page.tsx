@@ -10,7 +10,7 @@ export default async function DonationRequestPage({
   const { id } = await params;
   const user = await requireUser();
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <div className="wrap py-14 lg:py-20">
       <RequestDetails
         id={id}
         user={{ id: user.id, name: user.name, email: user.email, status: user.status ?? "active" }}

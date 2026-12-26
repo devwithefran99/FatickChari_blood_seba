@@ -8,6 +8,15 @@ export const formatDate = (date: string) =>
     timeZone: "UTC",
   }).format(new Date(`${date}T00:00:00Z`));
 
+export const dayName = (date: string) => {
+  const days = (Date.parse(date) - Date.parse(todayInDhaka())) / 86_400_000;
+  if (days === 0) return "Today";
+  if (days === 1) return "Tomorrow";
+  return new Intl.DateTimeFormat("en-GB", { weekday: "long", timeZone: "UTC" }).format(
+    new Date(date),
+  );
+};
+
 export const formatTime = (time: string) =>
   new Intl.DateTimeFormat("en-US", {
     hour: "numeric",

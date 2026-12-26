@@ -29,7 +29,6 @@ const toValues = (donation?: Donation): Values => ({
 
 const filled = (message: string) => (value: string) => value.trim() !== "" || message;
 
-/** Creates a request, or updates one when `donation` is given. */
 export default function RequestForm({ requester, donation }: Props) {
   const router = useRouter();
   const queryClient = useQueryClient();
