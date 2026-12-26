@@ -14,7 +14,7 @@ export default function Sidebar({ role, onNavigate }: { role: Role; onNavigate: 
     <aside className="bg-base-100 border-base-300 flex min-h-full w-68 flex-col gap-6 border-r p-4">
       <Logo />
       <nav aria-label="Dashboard" className="flex-1">
-        <ul className="menu w-full gap-1 p-0 text-base">
+        <ul className="grid gap-1">
           {dashboardLinks
             .filter((link) => link.roles.includes(role))
             .map(({ href, label, icon: Icon }) => (
@@ -23,7 +23,7 @@ export default function Sidebar({ role, onNavigate }: { role: Role; onNavigate: 
                   href={href}
                   onClick={onNavigate}
                   aria-current={pathname === href ? "page" : undefined}
-                  className="aria-[current=page]:bg-primary py-2.5 aria-[current=page]:text-white"
+                  className="hover:bg-base-200 aria-[current=page]:bg-primary flex items-center gap-3 rounded-lg px-3 py-2.5 aria-[current=page]:text-white"
                 >
                   <Icon size={20} /> {label}
                 </Link>

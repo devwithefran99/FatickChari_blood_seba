@@ -22,7 +22,7 @@ export default function Navbar() {
       <Link
         href={href}
         aria-current={pathname === href ? "page" : undefined}
-        className="aria-[current=page]:text-primary font-medium aria-[current=page]:font-semibold"
+        className="hover:bg-base-200 aria-[current=page]:text-primary block rounded-lg px-3 py-2 font-medium aria-[current=page]:font-semibold aria-[current=page]:underline aria-[current=page]:underline-offset-8"
       >
         {label}
       </Link>
@@ -33,7 +33,7 @@ export default function Navbar() {
     <header className="border-base-300 bg-base-100 sticky top-0 z-30 border-b">
       <nav className="mx-auto flex h-18 max-w-6xl items-center gap-4 px-4 sm:px-6">
         <Logo />
-        <ul className="menu menu-horizontal ml-auto hidden gap-1 p-0 text-base md:flex">{items}</ul>
+        <ul className="ml-auto hidden gap-1 md:flex">{items}</ul>
 
         <div className="ml-auto flex items-center gap-2 md:ml-2">
           {isPending ? (
@@ -49,7 +49,7 @@ export default function Navbar() {
             <button type="button" className="btn btn-ghost btn-square" aria-label="Open menu">
               <Menu />
             </button>
-            <ul className="dropdown-content menu bg-base-100 rounded-box border-base-300 z-20 mt-2 w-56 border p-2 text-base shadow-lg">
+            <ul className="dropdown-content bg-base-100 rounded-box border-base-300 z-20 mt-2 w-56 border p-2 shadow-lg">
               {items}
             </ul>
           </div>
