@@ -28,28 +28,26 @@ export default function Contact() {
   };
 
   return (
-    <section
-      id="contact"
-      className="mx-auto grid max-w-6xl scroll-mt-20 gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2"
-    >
+    <section id="contact" className="bg-base-200 scroll-mt-18">
+      <div className="wrap grid gap-12 py-20 lg:grid-cols-2 lg:py-24">
       <div>
-        <h2 className="text-4xl font-bold">Contact us</h2>
-        <p className="mt-3 max-w-md text-lg leading-relaxed">
+        <h2 className="text-4xl font-bold sm:text-5xl">Contact us</h2>
+        <p className="mt-5 max-w-md text-lg leading-relaxed">
           Ask about a request, report a wrong profile, or offer to help as a volunteer.
         </p>
         {site.phone && (
           <a
             href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}
-            className="text-primary mt-6 inline-flex items-center gap-3 text-2xl font-semibold hover:underline"
+            className="font-display text-primary mt-10 inline-flex items-center gap-4 text-4xl font-bold hover:underline"
           >
-            <Phone /> {site.phone}
+            <Phone size={30} /> {site.phone}
           </a>
         )}
       </div>
       <form
         noValidate
         onSubmit={handleSubmit(onSubmit)}
-        className="border-base-300 bg-base-100 rounded-box grid gap-5 border p-6 sm:p-8"
+        className="bg-base-100 rounded-box grid gap-5 p-6 sm:p-10"
       >
         <Field label="Your name" htmlFor="contact-name" error={errors.name?.message}>
           <input
@@ -80,10 +78,11 @@ export default function Contact() {
             {...register("message", { required: "Write a message" })}
           />
         </Field>
-        <button className="btn btn-primary" disabled={isSubmitting}>
+        <button className="btn btn-primary btn-lg" disabled={isSubmitting}>
           {isSubmitting ? "Sending..." : "Send message"}
         </button>
       </form>
+      </div>
     </section>
   );
 }

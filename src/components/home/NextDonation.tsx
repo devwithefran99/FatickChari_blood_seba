@@ -19,16 +19,16 @@ export default function NextDonation() {
   const next = last && addWeeks(last, WAIT_WEEKS[sex]);
 
   return (
-    <section className="bg-secondary text-secondary-content">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
+    <section>
+      <div className="wrap grid gap-12 py-20 lg:grid-cols-2 lg:py-24">
         <div>
-          <h2 className="text-4xl font-bold">When can you donate again?</h2>
-          <p className="mt-3 max-w-md text-lg leading-relaxed">
+          <h2 className="max-w-md text-4xl leading-tight font-bold sm:text-5xl">When can you donate again?</h2>
+          <p className="mt-5 max-w-md text-lg leading-relaxed">
             Your body needs time to rebuild its iron. Enter your last donation to see the earliest
             date for the next one.
           </p>
         </div>
-        <div className="bg-base-100 text-base-content rounded-box p-6 sm:p-8">
+        <div>
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Last donation" htmlFor="last-donation">
               <input
@@ -52,19 +52,19 @@ export default function NextDonation() {
               </select>
             </Field>
           </div>
-          <p className="mt-6 text-lg" aria-live="polite">
+          <p className="border-base-300 mt-8 border-t pt-8 text-lg" aria-live="polite">
             {!next ? (
-              "The date will appear here."
+              "Choose a date above to see the answer."
             ) : next <= todayInDhaka() ? (
-              <strong className="text-success text-2xl">You can donate now</strong>
+              <strong className="font-display text-success block text-5xl leading-tight font-extrabold">You can donate now</strong>
             ) : (
               <>
                 You can donate from{" "}
-                <strong className="text-primary text-2xl">{formatDate(next)}</strong>
+                <strong className="font-display text-primary block text-5xl leading-tight font-extrabold">{formatDate(next)}</strong>
               </>
             )}
           </p>
-          <p className="mt-3 text-sm opacity-75">
+          <p className="mt-5 text-sm opacity-75">
             Based on the UK NHS waiting time for whole blood. The blood bank makes the final decision.
           </p>
         </div>
