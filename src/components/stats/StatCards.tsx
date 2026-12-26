@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Droplets, HandCoins, UsersRound } from "lucide-react";
 import Notice from "@/components/ui/Notice";
 import { api } from "@/lib/api";
+import { formatTaka } from "@/lib/format";
 import type { Totals } from "@/lib/types";
 
 const number = new Intl.NumberFormat("en-IN");
@@ -17,7 +18,7 @@ export default function StatCards() {
 
   const cards = [
     { label: "Total donors", icon: UsersRound, value: data && number.format(data.donors) },
-    { label: "Total funding", icon: HandCoins, value: data && `৳${number.format(data.funding)}` },
+    { label: "Total funding", icon: HandCoins, value: data && formatTaka(data.funding) },
     { label: "Blood donation requests", icon: Droplets, value: data && number.format(data.requests) },
   ];
 

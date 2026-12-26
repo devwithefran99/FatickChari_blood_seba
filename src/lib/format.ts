@@ -18,3 +18,14 @@ export const formatTime = (time: string) =>
 /** Today in Bangladesh as YYYY-MM-DD, the format date inputs use. */
 export const todayInDhaka = () =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format(new Date());
+
+export const formatTaka = (amount: number) => `৳${new Intl.NumberFormat("en-IN").format(amount)}`;
+
+/** For saved moments such as a payment, shown in Bangladesh time. */
+export const formatTimestamp = (timestamp: string) =>
+  new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Dhaka",
+  }).format(new Date(timestamp));

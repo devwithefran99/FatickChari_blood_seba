@@ -47,3 +47,5 @@ export type Totals = { donors: number; requests: number; funding: number };
 export type TrendRange = "daily" | "weekly" | "monthly";
 
 export type TrendPoint = { start: string; count: number };
+
+export type Fund = { id: string; name: string; amount: number; createdAt: string };
