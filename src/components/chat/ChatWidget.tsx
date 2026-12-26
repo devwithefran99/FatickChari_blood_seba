@@ -17,10 +17,12 @@ export default function ChatWidget() {
       ) : (
         <button
           type="button"
-          className="btn btn-primary btn-lg fixed right-4 bottom-4 z-40 shadow-lg"
+          aria-label="Ask a question"
+          className="btn btn-primary btn-lg max-sm:btn-square fixed right-4 bottom-4 z-40 shadow-lg"
           onClick={() => setOpen(true)}
         >
-          <MessageCircle size={22} /> Ask a question
+          <MessageCircle size={22} />
+          <span className="max-sm:hidden">Ask a question</span>
         </button>
       )}
     </MotionConfig>
