@@ -9,6 +9,24 @@ import { db, mongoClient } from "./db";
 import { env } from "./env";
 import { districts, upazilasOf } from "./locations";
 
+/** Rules that involve more than one field, or fields Better Auth accepts as is. */
+function checkProfile(user: Record<string, unknown>) {
+  const { name, image, district, upazila } = user;
+
+  if (typeof name === "string" && (name.trim().length < 2 || name.length > 80)) {
+    throw new APIError("BAD_REQUEST", { message: "Enter a name of 2 to 80 characters" });
+  }
+  if (image && !String(image).startsWith("https://i.ibb.co/")) {
+    throw new APIError("BAD_REQUEST", { message: "Upload the photo from the form" });
+  }
+  const changesArea = district !== undefined || upazila !== undefined;
+  if (changesArea && !upazilasOf(String(district)).includes(String(upazila))) {
+    throw new APIError("BAD_REQUEST", {
+      message: "Choose an upazila from the selected district",
+    });
+  }
+}
+
 export const auth = betterAuth({
   appName: "FatickChari Blood-Seba",
   baseURL: env.authUrl,
@@ -39,16 +57,8 @@ export const auth = betterAuth({
   },
   databaseHooks: {
     user: {
-      create: {
-        before: async (user) => {
-          const { district, upazila } = user as unknown as Record<string, string>;
-          if (!upazilasOf(district).includes(upazila)) {
-            throw new APIError("BAD_REQUEST", {
-              message: "Choose an upazila from the selected district",
-            });
-          }
-        },
-      },
+      create: { before: async (user) => checkProfile(user) },
+      update: { before: async (user) => checkProfile(user) },
     },
   },
   plugins: [
