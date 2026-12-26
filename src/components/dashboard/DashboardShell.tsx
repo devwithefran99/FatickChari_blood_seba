@@ -31,7 +31,7 @@ export default function DashboardShell({ user, children }: Props) {
           </label>
           <UserMenu user={user} />
         </div>
-        <main className="px-4 mx-auto max-w-7xl pt-4 pb-16 sm:px-8">{children}</main>
+        <main className="px-4 pt-4 pb-16 sm:px-8">{children}</main>
       </div>
       <div className="drawer-side z-40">
         <label htmlFor="dashboard-menu" aria-label="Close menu" className="drawer-overlay" />

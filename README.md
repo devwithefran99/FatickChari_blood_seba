@@ -56,7 +56,6 @@ src/
   app/          routes: (site) public pages and funding, (auth) login and register, dashboard
   components/   one folder per feature, and shared parts in ui
   data/         districts, upazilas and map shapes of Bangladesh
-  hooks/        shared React hooks
   lib/          auth, database, API client and helpers
   proxy.ts      sends guests on private pages to login
 ```
