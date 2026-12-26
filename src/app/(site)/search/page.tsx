@@ -1,14 +1,25 @@
 import type { Metadata } from "next";
 import DonorSearch from "@/components/search/DonorSearch";
+import PageHeader from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = { title: "Search donors" };
 
-export default function SearchPage() {
+const text = (value?: string | string[]) => (typeof value === "string" ? value : "");
+
+export default async function SearchPage({ searchParams }: PageProps<"/search">) {
+  const params = await searchParams;
+  const query = {
+    bloodGroup: text(params.bloodGroup),
+    district: text(params.district),
+    upazila: text(params.upazila),
+  };
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-      <h1 className="text-4xl font-bold">Search donors</h1>
-      <p className="mt-2 mb-8 text-lg">Choose a blood group and the area where blood is needed.</p>
-      <DonorSearch />
+    <div className="wrap py-14 lg:py-20">
+      <PageHeader
+        title="Search donors"
+        description="Choose a blood group and the area where blood is needed."
+      />
+      <DonorSearch query={query} />
     </div>
   );
 }
